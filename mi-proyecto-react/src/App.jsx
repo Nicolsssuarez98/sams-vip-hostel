@@ -1,42 +1,8 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
+import AdventureSection from "./AdventureSection";
 
-import { activities } from "./data/activities";
-import { adventurePackages } from "./data/packages";
-import { circuits } from "./data/circuits";
-import { wellnessServices, wellnessInfo } from "./data/wellness";
-import { circuitConditions } from "./data/circuits";
-
-const images = {
-  activities: {
-    "rafting-rio-suarez": "/images/activities/rafting-suarez.jpg",
-    "parapente-canon-del-chicamocha": "/images/activities/paragliding.jpg",
-    "river-tubing-rio-fonce": "/images/activities/river-tubing.jpg",
-    "bungee-jumping-penon-guane": "/images/activities/bungee.jpg",
-    "rafting-rio-fonce": "/images/activities/rafting-fonce.jpg",
-    "tour-las-gachas": "/images/activities/las-gachas.jpg",
-    "tour-cueva-de-la-vaca": "/images/activities/cueva-vaca.jpg"
-  },
-  packages: {
-    1: "/images/packages/adventure-combo.jpg",
-    2: "/images/packages/adventure-combo.jpg",
-    3: "/images/packages/adventure-combo.jpg",
-    4: "/images/packages/adventure-combo.jpg",
-    5: "/images/packages/adventure-combo.jpg"
-  },
-  circuits: {
-    "circuit-yellow": "/images/circuits/yellow.jpg",
-    "circuit-blue": "/images/circuits/blue.jpg",
-    "circuit-green": "/images/circuits/green.jpg",
-    "childrens-circuit": "/images/circuits/children.jpg"
-  },
-  spa: {
-    "comprehensive-massage": "/images/spa/massage.jpg",
-    "facial-mask": "/images/spa/facial.jpg",
-    "capillary-treatment": "/images/spa/hair-treatment.jpg"
-  }
-};
 
 const translations = {
   es: {
@@ -147,105 +113,69 @@ const translations = {
 
 function App() {
   const [language, setLanguage] = useState("es");
-  const [selected, setSelected] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [preferredDate, setPreferredDate] = useState("");
-  const [participants, setParticipants] = useState("1");
+  const [activeNav, setActiveNav] = useState("inicio");
+
+
+  useEffect(() => {
+    // El punto sigue la sección que ocupa la zona superior visible,
+    // justo debajo del menú fijo.
+    const sectionIds = ["aventuras", "compara-vistazo", "explora-cuenta", "como-reservar"];
+
+    const updateActiveNav = () => {
+      const activationLine = (document.querySelector(".navbar")?.getBoundingClientRect().bottom || 82) + 24;
+      const pageAtTop = window.scrollY < 60;
+
+      if (pageAtTop) {
+        setActiveNav("aventuras");
+        return;
+      }
+
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
+        .map((element) => ({
+          id: element.id,
+          top: element.getBoundingClientRect().top,
+          bottom: element.getBoundingClientRect().bottom
+        }))
+        .sort((a, b) => a.top - b.top);
+
+      // Prioriza la sección que contiene la línea de referencia.
+      const sectionAtLine = sections.find(
+        (section) => section.top <= activationLine && section.bottom > activationLine
+      );
+
+      if (sectionAtLine) {
+        setActiveNav(sectionAtLine.id);
+        return;
+      }
+
+      // Si la línea cae entre dos secciones, conserva la última que ya comenzó.
+      const previousSection = [...sections]
+        .reverse()
+        .find((section) => section.top <= activationLine);
+
+      if (previousSection) {
+        setActiveNav(previousSection.id);
+      } else {
+        setActiveNav(sections[0]?.id || "inicio");
+      }
+    };
+
+    updateActiveNav();
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+    window.addEventListener("hashchange", updateActiveNav);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveNav);
+      window.removeEventListener("resize", updateActiveNav);
+      window.removeEventListener("hashchange", updateActiveNav);
+    };
+  }, []);
 
   const t = translations[language];
-
-  const getText = (value) => {
-    if (!value) return null;
-    if (typeof value === "string") return value;
-    return value[language] || value.es || null;
-  };
-
-  const getList = (value) => {
-    if (!value) return [];
-    if (Array.isArray(value)) return value;
-    return value[language] || value.es || [];
-  };
-
-  const formatPrice = (price) =>
-    new Intl.NumberFormat("es-CO", {
-      style: "currency",
-      currency: "COP",
-      maximumFractionDigits: 0
-    }).format(price);
-
-  const openDetails = (type, item) => {
-    setSelected({ type, item });
-    setPreferredDate("");
-    setParticipants("1");
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeDetails = () => {
-    setSelected(null);
-    document.body.style.overflow = "";
-  };
-
-  const getImage = (type, item) => {
-    if (type === "activities") return images.activities[item.slug];
-    if (type === "packages") return images.packages[item.id];
-    if (type === "circuits") return images.circuits[item.slug];
-    return images.spa[item.slug];
-  };
-
-  const getContact = (type, item) => {
-    // Si una actividad tiene un contacto propio registrado, se conserva.
-    // En los demás casos, la consulta llega al WhatsApp principal del hotel.
-    if (item.contact) return item.contact;
-    if (type === "circuits") return circuitConditions.contact;
-    if (type === "spa") return wellnessInfo.contact;
-    return "3102497400";
-  };
-
-  const whatsappLink = (number, type, item, date, people) => {
-    if (!number || !item || !date || !people) return null;
-
-    const digits = String(number).replace(/\D/g, "");
-    const phone = digits.startsWith("57") ? digits : `57${digits}`;
-    const name = getText(item.name) || (language === "es" ? "una experiencia" : "an experience");
-    const price = typeof item.price === "number" ? formatPrice(item.price) : null;
-    const duration = getText(item.duration);
-    const category = {
-      activities: language === "es" ? "actividad de aventura" : "adventure activity",
-      packages: language === "es" ? "paquete de aventura" : "adventure package",
-      circuits: language === "es" ? "circuito de aventura" : "adventure circuit",
-      spa: language === "es" ? "servicio de Natural Spa" : "Natural Spa service"
-    }[type];
-
-    const message = language === "es"
-      ? [
-          "Hola, Sam's VIP Hostel. Quisiera consultar disponibilidad y reservar:",
-          `• Tipo: ${category}`,
-          `• Experiencia: ${name}`,
-          price ? `• Precio publicado: ${price}${item.priceType === "perPerson" ? " por persona" : ""}` : null,
-          duration ? `• Duración: ${duration}` : null,
-          `• Fecha deseada: ${date}`,
-          `• Cantidad de personas: ${people}`,
-          "Quedo atento(a) a la confirmación y a los detalles para realizar la reserva."
-        ].filter(Boolean).join("\n")
-      : [
-          "Hello, Sam's VIP Hostel. I would like to check availability and make a reservation:",
-          `• Type: ${category}`,
-          `• Experience: ${name}`,
-          price ? `• Listed price: ${price}${item.priceType === "perPerson" ? " per person" : ""}` : null,
-          duration ? `• Duration: ${duration}` : null,
-          `• Preferred date: ${date}`,
-          `• Number of people: ${people}`,
-          "I look forward to your confirmation and booking details."
-        ].filter(Boolean).join("\n");
-
-    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  };
-
-  const handleReservationSubmit = (event, number, type, item) => {
-    event.preventDefault();
-    const link = whatsappLink(number, type, item, preferredDate, participants);
-    if (link) window.open(link, "_blank", "noopener,noreferrer");
-  };
 
   const mapUrl =
   "https://www.google.com/maps/dir/?api=1&destination=" +
@@ -267,228 +197,6 @@ const mapEmbedUrl =
         : "Hello, I would like information about Sam's VIP Hostel and its experiences in San Gil."
     );
 
-  const renderList = (title, items) => {
-    const list = getList(items);
-    if (!list.length) return null;
-
-    return (
-      <div className="modal-information">
-        <h4>{title}</h4>
-        <ul>
-          {list.map((entry, index) => (
-            <li key={index}>{entry}</li>
-          ))}
-        </ul>
-      </div>
-    );
-  };
-
-  const renderField = (title, value) => {
-    const content = getText(value);
-    if (!content) return null;
-
-    return (
-      <div className="modal-field">
-        <strong>{title}</strong>
-        <span>{content}</span>
-      </div>
-    );
-  };
-
-  const renderDetails = () => {
-    if (!selected) return null;
-
-    const { type, item } = selected;
-    const image = getImage(type, item);
-    const contact = getContact(type, item);
-    const canSendReservation = Boolean(preferredDate && Number(participants) >= 1);
-
-    return (
-      <div
-        className="modal-overlay"
-        onClick={closeDetails}
-        role="presentation"
-      >
-        <article
-          className="detail-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={getText(item.name)}
-          onClick={(event) => event.stopPropagation()}
-        >
-          <button
-            className="modal-close"
-            onClick={closeDetails}
-            aria-label={t.close}
-          >
-            ×
-          </button>
-
-          <div className="modal-image">
-            <img
-              src={image}
-              alt={getText(item.name)}
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
-            />
-          </div>
-
-          <div className="modal-body">
-            <span className="eyebrow">
-              {type === "activities" ? t.adventures :
-               type === "packages" ? t.packages :
-               type === "circuits" ? t.circuits : t.spa}
-            </span>
-
-            <h2>{getText(item.name)}</h2>
-
-            <div className="modal-price">
-              {formatPrice(item.price)}
-              {item.priceType === "perPerson" && (
-                <small>{t.perPerson}</small>
-              )}
-            </div>
-
-            {renderField(t.description, item.description)}
-            {renderField(t.duration, item.duration)}
-            {renderField(t.schedule, item.schedule)}
-            {renderField(t.difficulty, item.difficulty)}
-            {renderField(t.height, item.height)}
-            {renderField(t.locationDetail, item.location)}
-            {renderField(t.age, item.age)}
-
-            {type === "circuits" && (
-              <>
-                {item.challengeCount != null && (
-                  <div className="modal-field">
-                    <strong>{t.challenges}</strong>
-                    <span>{item.challengeCount}</span>
-                  </div>
-                )}
-
-                {renderField(
-                  t.transportation,
-                  item.transportationIncluded
-                    ? t.included
-                    : t.notIncluded
-                )}
-
-                {renderField(
-                  t.minimumPeople,
-                  circuitConditions.minimumPeople
-                )}
-              </>
-            )}
-
-            {renderList(t.includes, item.includes)}
-            {renderList(t.recommendations, item.recommendations)}
-            {renderList(t.challenges, item.challenges)}
-            {renderList(t.includes, item.activities)}
-            {renderList(t.includes, item.benefits)}
-
-            {type === "circuits" &&
-              getText(circuitConditions.extraTimeConditions) && (
-                <div className="modal-information">
-                  <h4>{t.conditions}</h4>
-                  <p>{getText(circuitConditions.extraTimeConditions)}</p>
-                </div>
-              )}
-
-            {item.transportation && (
-              <div className="modal-information">
-                <h4>{t.transportation}</h4>
-                <p>{getText(item.transportation)}</p>
-              </div>
-            )}
-
-            {contact && (
-              <form
-                className="reservation-form"
-                onSubmit={(event) =>
-                  handleReservationSubmit(event, contact, type, item)
-                }
-              >
-                <div className="reservation-fields">
-                  <label className="reservation-field">
-                    <span>{t.reservationDate}</span>
-                    <input
-                      type="date"
-                      value={preferredDate}
-                      min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-                        .toISOString()
-                        .slice(0, 10)}
-                      onChange={(event) => setPreferredDate(event.target.value)}
-                      required
-                    />
-                  </label>
-
-                  <label className="reservation-field">
-                    <span>{t.participants}</span>
-                    <input
-                      type="number"
-                      min="1"
-                      max="99"
-                      step="1"
-                      value={participants}
-                      onChange={(event) => setParticipants(event.target.value)}
-                      required
-                    />
-                  </label>
-                </div>
-
-                <button
-                  type="submit"
-                  className="whatsapp-button modal-whatsapp"
-                  disabled={!canSendReservation}
-                >
-                  {t.consultation} ↗
-                </button>
-              </form>
-            )}
-          </div>
-        </article>
-      </div>
-    );
-  };
-
-  const renderCards = (items, type) => (
-    <div className="visual-catalog">
-      {items.map((item) => {
-        const image = getImage(type, item);
-
-        return (
-          <button
-            className="visual-card"
-            key={item.id}
-            onClick={() => openDetails(type, item)}
-            aria-label={`${t.viewDetails}: ${getText(item.name)}`}
-          >
-            <div className="visual-card-image">
-              <img
-                src={image}
-                alt={getText(item.name)}
-                loading="lazy"
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                }}
-              />
-              <span className="visual-card-arrow">↗</span>
-            </div>
-
-            <div className="visual-card-info">
-              <h3>{getText(item.name)}</h3>
-              <div className="visual-card-bottom">
-                <strong>{formatPrice(item.price)}</strong>
-                <span>{t.viewDetails} →</span>
-              </div>
-            </div>
-          </button>
-        );
-      })}
-    </div>
-  );
-
   return (
     <div className="website">
 
@@ -509,13 +217,10 @@ const mapEmbedUrl =
           id="mobile-navigation"
           className={`nav-links ${menuOpen ? "active" : ""}`}
         >
-          <a href="#inicio" onClick={() => setMenuOpen(false)}>{t.home}</a>
-          <a href="#hotel" onClick={() => setMenuOpen(false)}>{t.hotel}</a>
-          <a href="#aventuras" onClick={() => setMenuOpen(false)}>{t.adventures}</a>
-          <a href="#paquetes" onClick={() => setMenuOpen(false)}>{t.packages}</a>
-          <a href="#circuitos" onClick={() => setMenuOpen(false)}>{t.circuits}</a>
-          <a href="#spa" onClick={() => setMenuOpen(false)}>{t.spa}</a>
-          <a href="#contacto" onClick={() => setMenuOpen(false)}>{t.contact}</a>
+          <a href="#aventuras" className={activeNav === "aventuras" ? "nav-active" : ""} onClick={() => { setActiveNav("aventuras"); setMenuOpen(false); }}>{language === "es" ? "Aventura" : "Adventure"}</a>
+          <a href="#compara-vistazo" className={activeNav === "compara-vistazo" ? "nav-active" : ""} onClick={() => { setActiveNav("compara-vistazo"); setMenuOpen(false); }}>{language === "es" ? "Compara de un vistazo" : "Compare at a glance"}</a>
+          <a href="#explora-cuenta" className={activeNav === "explora-cuenta" ? "nav-active" : ""} onClick={() => { setActiveNav("explora-cuenta"); setMenuOpen(false); }}>{language === "es" ? "Explora por tu cuenta" : "Explore on your own"}</a>
+          <a href="#como-reservar" className={activeNav === "como-reservar" ? "nav-active" : ""} onClick={() => { setActiveNav("como-reservar"); setMenuOpen(false); }}>{language === "es" ? "Cómo reservar" : "How to book"}</a>
         </nav>
 
         <div className="navbar-actions">
@@ -525,9 +230,20 @@ const mapEmbedUrl =
               setLanguage(language === "es" ? "en" : "es");
               setMenuOpen(false);
             }}
+            aria-label={language === "es" ? "Switch to English" : "Cambiar a español"}
           >
-            {language === "es" ? "EN US" : "ES CO"}
+            <span className={language === "es" ? "language-active" : ""}>ES</span>
+            <span className={language === "en" ? "language-active" : ""}>EN</span>
           </button>
+
+          <a
+            className="availability-button"
+            href={hotelWhatsApp}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {language === "es" ? "Consultar disponibilidad" : "Check availability"}
+          </a>
 
           <button
             type="button"
@@ -546,190 +262,86 @@ const mapEmbedUrl =
         </div>
       </header>
 
-      <main>
-        <section className="hero" id="inicio">
-          <div className="hero-content">
-            <span className="eyebrow">{t.tag}</span>
-            <h1>{t.heroTitle}</h1>
-            <p>{t.heroText}</p>
-            <a href="#aventuras" className="primary-button">
-              {t.explore} →
-            </a>
-            <div className="hero-location">⌖ {t.location}</div>
-          </div>
-
-          <div className="hero-decoration">
-            <span>ADVENTURE</span>
-            <span>EXPLORE</span>
-            <span>DISCOVER</span>
-          </div>
-        </section>
-
-        
-<section className="section hotel-section" id="hotel">
-  <div className="section-heading">
-    <span className="eyebrow">SAM'S VIP HOSTEL</span>
-    <h2>{t.hotelTitle}</h2>
-    <p>{t.hotelText}</p>
-  </div>
-
-  {/* TARJETAS DE INFORMACIÓN */}
-  <div className="hotel-information">
-
-    <div className="information-card">
-      <span className="info-icon">⌖</span>
-      <h3>{t.location}</h3>
-      <p>San Gil, Santander</p>
-      <a href={mapUrl} target="_blank" rel="noreferrer">
-        {t.map} →
-      </a>
-    </div>
-
-    <div className="information-card">
-      <span className="info-icon">✉</span>
-      <h3>{t.email}</h3>
-      <p>{'Samshostel@gmail.com'}</p>
-    </div>
-
-    <div className="information-card">
-      <span className="info-icon">◉</span>
-      <h3>WhatsApp</h3>
-      <p>+57 310 249 7400</p>
-      <a
-        href={hotelWhatsApp}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={language === "es" ? "Contactar al hotel por WhatsApp" : "Contact the hostel on WhatsApp"}
-      >
-        {language === "es" ? "Escríbenos" : "Message us"} ↗
-      </a>
-    </div>
-
-  </div>
-
-  {/* MAPA: FUERA DE LA CUADRÍCULA DE TARJETAS */}
-  <div className="location-section">
-
-    <div className="location-heading">
-      <div>
-        <span className="eyebrow">
-          {language === "es" ? "ENCUÉNTRANOS" : "FIND US"}
-        </span>
-
-        <h3>
-          {language === "es"
-            ? "Estamos en el corazón de San Gil"
-            : "We are in the heart of San Gil"}
-        </h3>
-
-        <p>
-          Carrera 10 #12-33, San Gil, Santander, Colombia
-        </p>
-      </div>
-
-      <a
-        href={mapUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="primary-button"
-      >
-        {language === "es" ? "Cómo llegar" : "Get directions"} ↗
-      </a>
-    </div>
-
-    <div className="map-container">
-      <iframe
-        src={mapEmbedUrl}
-        title="Sam's VIP Hostel - Google Maps"
-        width="100%"
-        height="450"
-        style={{ border: 0 }}
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
-      />
-    </div>
-
-  </div>
-</section>
+      <main id="inicio">
+        <AdventureSection language={language} />
 
 
-        <section className="section adventure-section" id="aventuras">
-          <div className="section-heading">
-            <span className="eyebrow">EXPLORE SANTANDER</span>
-            <h2>{t.adventureTitle}</h2>
-            <p>{t.adventureText}</p>
-          </div>
-          {renderCards(activities, "activities")}
-        </section>
-
-        <section className="section packages-section" id="paquetes">
-          <div className="section-heading">
-            <span className="eyebrow">SPECIAL EXPERIENCES</span>
-            <h2>{t.packagesTitle}</h2>
-            <p>{t.packagesText}</p>
-          </div>
-          {renderCards(adventurePackages, "packages")}
-        </section>
-
-        <section className="section circuits-section" id="circuitos">
-          <div className="section-heading">
-            <span className="eyebrow">TAKE THE CHALLENGE</span>
-            <h2>{t.circuitsTitle}</h2>
-            <p>{t.circuitsText}</p>
-          </div>
-          {renderCards(circuits, "circuits")}
-        </section>
-
-        <section className="section spa-section" id="spa">
-          <div className="section-heading">
-            <span className="eyebrow">THE PLEASURE OF REST</span>
-            <h2>{t.spaTitle}</h2>
-            <p>{t.spaText}</p>
-          </div>
-          {renderCards(wellnessServices, "spa")}
-        </section>
-
-        <section className="contact-section" id="contacto">
-          <span className="eyebrow">SAM'S VIP HOSTEL · SAN GIL</span>
-          <h2>{t.contactTitle}</h2>
-          <p>{t.contactText}</p>
-
-          <div className="contact-actions">
-            <a
-              href={hotelWhatsApp}
-              target="_blank"
-              rel="noreferrer"
-              className="primary-button"
-            >
-              {language === "es" ? "Contáctanos por WhatsApp" : "Contact us on WhatsApp"} ↗
-            </a>
-
-            <a href="#aventuras" className="secondary-button">
-              {t.explore} →
-            </a>
-          </div>
-
-          <span className="contact-location">
-            ⌖ San Gil · Santander · Colombia
-          </span>
-        </section>
       </main>
 
-      <footer className="footer">
-        <div className="brand footer-brand">
-          <span className="brand-icon">S</span>
-          <span>
-            <strong>SAM'S VIP</strong>
-            <small>HOSTEL</small>
-          </span>
+
+      <footer className="site-footer" id="footer">
+        <div className="footer-top">
+          <div className="footer-wordmark footer-map-wrap" aria-label="Ubicación de Sam's VIP Hostel en San Gil">
+            <iframe
+              className="footer-map"
+              src={mapEmbedUrl}
+              title="Ubicación de Sam's VIP Hostel en San Gil"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <a className="footer-slogan" href="#inicio" aria-label={language === "es" ? "Volver al inicio de la página" : "Back to the top of the page"}>
+            {language === "es"
+              ? <>VIVE LA AVENTURA<br />ALLÁ AFUERA. VUELVE<br />A CASA AQUÍ ARRIBA.</>
+              : <>LIVE THE ADVENTURE<br />OUT THERE. COME BACK<br />HOME UP HERE.</>}
+          </a>
         </div>
-        <p>San Gil · Santander · Colombia</p>
-        <small>© {new Date().getFullYear()} Sam's VIP Hostel. {t.footer}</small>
+
+        <div className="footer-divider" />
+
+        <div className="footer-columns">
+          <section className="footer-column footer-address">
+            <h3>{language === "es" ? "DIRECCIÓN" : "ADDRESS"}</h3>
+            <p><strong>Sam'S VIP Hostel San Gil</strong></p>
+            <p>Carrera 10 #12-33</p>
+            <p>{language === "es"
+              ? "Último piso, edificio del BBVA, frente al Parque La Libertad"
+              : "Top floor, BBVA building, opposite La Libertad Park"}</p>
+            <p>San Gil, Santander, Colombia</p>
+            <a className="footer-map-link" href={mapUrl} target="_blank" rel="noreferrer">
+              {language === "es" ? "Abrir en Google Maps" : "Open in Google Maps"} ↗
+            </a>
+          </section>
+
+          <section className="footer-column footer-contact">
+            <h3>{language === "es" ? "CONTACTO" : "CONTACT"}</h3>
+            <a href={hotelWhatsApp} target="_blank" rel="noreferrer">
+              <span className="footer-contact-icon">◉</span> WhatsApp +57 310 249 7400
+            </a>
+            <a href="tel:+573102497400">
+              <span className="footer-contact-icon">⌕</span> +57 310 249 7400
+            </a>
+            <a href="mailto:samshostel@gmail.com">
+              <span className="footer-contact-icon">✉</span> samshostel@gmail.com
+            </a>
+            <a href="https://www.instagram.com/sams_vip_hostel_sangil/" target="_blank" rel="noreferrer">
+              <span className="footer-contact-icon">◎</span> @sams_vip_hostel_sangil
+            </a>
+          </section>
+
+          
+        </div>
+
+        <div className="footer-bottom">
+          <p>
+            {language === "es"
+              ? "REGISTRO NACIONAL DE TURISMO (RNT): 20643"
+              : "NATIONAL TOURISM REGISTRY (RNT): 20643"}
+            <span> · © 2026 SAM'S VIP HOSTEL</span>
+          </p>
+          <button
+            className="footer-language-button"
+            onClick={() => setLanguage(language === "es" ? "en" : "es")}
+            aria-label={language === "es" ? "Switch to English" : "Cambiar a español"}
+          >
+            <span className={language === "es" ? "active" : ""}>ES</span>
+            <span className={language === "en" ? "active" : ""}>EN</span>
+          </button>
+        </div>
       </footer>
 
-      {renderDetails()}
-    </div>
+      </div>
   );
 }
 

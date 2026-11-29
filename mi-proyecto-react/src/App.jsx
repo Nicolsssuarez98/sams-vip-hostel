@@ -115,6 +115,7 @@ function App() {
   const [language, setLanguage] = useState("es");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("inicio");
+  const [isScrolled, setIsScrolled] = useState(false);
 
 
   useEffect(() => {
@@ -175,6 +176,20 @@ function App() {
     };
   }, []);
 
+
+  useEffect(() => {
+    const updateHeaderOnScroll = () => {
+      setIsScrolled(window.scrollY > 35);
+    };
+
+    updateHeaderOnScroll();
+    window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateHeaderOnScroll);
+    };
+  }, []);
+
   const t = translations[language];
 
   const mapUrl =
@@ -200,7 +215,7 @@ const mapEmbedUrl =
   return (
     <div className="website">
 
-      <header className="navbar">
+      <header className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}>
         <a
           href="#inicio"
           className="brand"
@@ -281,11 +296,11 @@ const mapEmbedUrl =
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <a className="footer-slogan" href="#inicio" aria-label={language === "es" ? "Volver al inicio de la página" : "Back to the top of the page"}>
+          <p className="footer-slogan">
             {language === "es"
               ? <>VIVE LA AVENTURA<br />ALLÁ AFUERA. VUELVE<br />A CASA AQUÍ ARRIBA.</>
               : <>LIVE THE ADVENTURE<br />OUT THERE. COME BACK<br />HOME UP HERE.</>}
-          </a>
+          </p>
         </div>
 
         <div className="footer-divider" />

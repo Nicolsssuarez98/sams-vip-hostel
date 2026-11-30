@@ -1,4 +1,5 @@
 
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap");
 :root{--forest:#183c30;--forest-light:#285644;--gold:#e7b943;--cream:#f7f6f0;--dark:#202922;--muted:#777e76;--white:#ffffff}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -25,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 .primary-button:hover{background:#f1ca60;transform:translateY(-3px)}
 .hero-location{margin-top:45px;color:#d5dfd5;font-size:13px}
 .hero-decoration{position:absolute;right:8%;bottom:65px;display:flex;flex-direction:column;gap:10px;color:rgba(255,255,255,.13);font-family:Montserrat,sans-serif;font-size:clamp(20px,3vw,35px);font-weight:800;letter-spacing:5px}
-.section{padding:95px 9%}
+.section{width:100%;max-width:none;margin:0;padding:40px 20px 20px;box-sizing:border-box}
 .section-heading{max-width:650px;margin-bottom:45px}
 .section-heading h2,.spa-content h2,.contact-section h2{font-family:Montserrat,sans-serif;color:var(--forest);font-size:clamp(30px,4vw,43px);margin-bottom:17px}
 .section-heading p,.spa-content p,.contact-section p{color:var(--muted);line-height:1.8;font-size:15px}
@@ -64,7 +65,7 @@ button{font-family:inherit;cursor:pointer}
 .footer-brand{color:white}
 .footer p,.footer>small{color:#c3d0c5;font-size:12px}
 @media (max-width:1000px){.nav-links{gap:12px}.nav-links a{font-size:11px}.circuit-preview{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.navbar{padding:13px 5%;flex-wrap:wrap}.nav-links{order:3;width:100%;overflow-x:auto;padding:10px 0;gap:20px}.nav-links a{white-space:nowrap;font-size:12px}.hero{min-height:530px;padding:75px 7%}.hero-decoration{right:5%;bottom:25px;font-size:17px}.hero-content>p{font-size:15px}.section{padding:65px 7%}.hotel-information{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr}.category-card{min-height:155px}.circuit-preview{grid-template-columns:repeat(2,1fr)}.spa-section{flex-direction:column;align-items:flex-start}.spa-decoration{font-size:22px}.footer{flex-direction:column;text-align:center}}
+@media (max-width:700px){.navbar{padding:13px 5%;flex-wrap:wrap}.nav-links{order:3;width:100%;overflow-x:auto;padding:10px 0;gap:20px}.nav-links a{white-space:nowrap;font-size:12px}.hero{min-height:530px;padding:75px 7%}.hero-decoration{right:5%;bottom:25px;font-size:17px}.hero-content>p{font-size:15px}.section{width:100%;max-width:none;margin:0;padding:40px 20px 20px;box-sizing:border-box}.hotel-information{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr}.category-card{min-height:155px}.circuit-preview{grid-template-columns:repeat(2,1fr)}.spa-section{flex-direction:column;align-items:flex-start}.spa-decoration{font-size:22px}.footer{flex-direction:column;text-align:center}}
 @media (max-width:380px){.circuit-preview{grid-template-columns:1fr}}
 .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .catalog-card{background:white;border:1px solid #e9e8df;border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
@@ -165,7 +166,8 @@ button{font-family:inherit;cursor:pointer}
 .modal-whatsapp:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:500px){.reservation-fields{grid-template-columns:1fr}}
 
-.adventure-section-inner{max-width:1440px;margin:auto;padding:88px 7%}
+/* CONTENIDO DE AVENTURAS: ancho completo, sin max-width que lo encierre */
+
 .adventure-heading{max-width:720px;margin-bottom:34px}
 .adventure-heading h2,.adventure-filter-block h2,.adventure-compare-heading h2,.booking-intro h2{font-family:Montserrat,sans-serif;font-size:clamp(30px,4vw,46px);color:#183c30;margin:12px 0}
 .adventure-heading p,.adventure-compare-heading>p,.booking-intro>p{font-size:15px;line-height:1.8;color:#777e76}
@@ -241,7 +243,7 @@ button{font-family:inherit;cursor:pointer}
 .adventure-endline p{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(16px,2vw,23px)}
 .adventure-endline a{color:#e7c96f;font-size:12px;font-weight:800}
 @media (max-width:1100px){.adventure-feature-grid,.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adventure-booking{grid-template-columns:1fr;gap:25px}}
-@media (max-width:700px){.adventure-section-inner{padding:65px 6%}.adventure-feature-grid,.destination-grid{grid-template-columns:1fr}.adventure-feature-photo,.destination-card>img{height:220px}.adventure-filter-block,.adventure-compare-heading{align-items:flex-start;flex-direction:column}.steps-grid{grid-template-columns:1fr}.booking-check-grid{grid-template-columns:1fr}.booking-input-grid{grid-template-columns:1fr}.adventure-booking{padding:25px 18px}.adventure-endline{flex-direction:column;align-items:flex-start}}
+@media (max-width:700px){.adventure-section-inner{width:100% !important;max-width:none !important;margin:0 !important;padding:40px 20px 20px !important}.adventure-feature-grid,.destination-grid{grid-template-columns:1fr}.adventure-feature-photo,.destination-card>img{height:220px}.adventure-filter-block,.adventure-compare-heading{align-items:flex-start;flex-direction:column}.steps-grid{grid-template-columns:1fr}.booking-check-grid{grid-template-columns:1fr}.booking-input-grid{grid-template-columns:1fr}.adventure-booking{padding:25px 18px}.adventure-endline{flex-direction:column;align-items:flex-start}}
 
 /* =========================================
    ENCABEZADO PRINCIPAL - AVENTURAS
@@ -756,7 +758,7 @@ button{font-family:inherit;cursor:pointer}
   border: 0 !important;
   color: #f7f0dc !important;
   font-family: "DM Sans", sans-serif !important;
-  font-size: clamp(20px, 1.05vw, 18px) !important;
+  font-size: clamp(13px, 1.05vw, 18px) !important;
   font-weight: 800 !important;
   line-height: 1.2;
   white-space: nowrap;
@@ -1484,4 +1486,1310 @@ main section[id] { scroll-margin-top: 90px; }
   .navbar .availability-button {
     transition: none !important;
   }
+}
+
+/* --- Sam's: tarjetas de aventuras rectangulares --- */
+.adventure-feature-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:34px 24px;
+  align-items:stretch;
+}
+.adventure-feature{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  overflow:visible;
+  box-shadow:none;
+  transform:none;
+}
+.adventure-feature:hover{
+  transform:translateY(-5px);
+  box-shadow:none;
+}
+.adventure-feature-photo{
+  width:100%;
+  height:auto;
+  aspect-ratio:4 / 3;
+  border-radius:14px;
+  overflow:hidden;
+  background:#e5dfce;
+  isolation:isolate;
+}
+.adventure-feature-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease;
+}
+.adventure-feature:hover .adventure-feature-photo img{
+  transform:scale(1.045);
+  filter:saturate(1.06);
+}
+.adventure-feature-photo>span{
+  left:12px;
+  top:12px;
+  padding:6px 8px;
+  border-radius:3px;
+  background:#f7f0df;
+  color:#111827;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.adventure-feature-body{
+  padding:15px 3px 4px;
+  min-height:205px;
+}
+.adventure-feature-body>small{
+  color:#2349c7;
+  font-size:9px;
+  line-height:1.5;
+  letter-spacing:.13em;
+}
+.adventure-feature-body h3{
+  color:#101827;
+  font-size:clamp(17px,1.55vw,21px);
+  line-height:1.12;
+  margin:7px 0 8px;
+}
+.adventure-feature-body p{
+  color:#596273;
+  font-size:12px;
+  line-height:1.65;
+  margin:0;
+}
+.adventure-card-meta{margin:13px 0 10px;gap:6px}
+.adventure-card-meta span{
+  color:#24344b;
+  background:transparent;
+  border:1px solid #d8d1c1;
+  border-radius:30px;
+  padding:5px 9px;
+  font-size:9px;
+  letter-spacing:.04em;
+}
+.adventure-feature-body button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  padding:7px 12px;
+  border-radius:30px;
+  background:#101827;
+  color:#fff;
+  font-size:10px;
+  letter-spacing:.04em;
+  transition:background .2s ease,transform .2s ease;
+}
+.adventure-feature-body button:hover{
+  background:#2349c7;
+  transform:translateY(-1px);
+}
+@media(max-width:900px){
+  .adventure-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+}
+@media(max-width:600px){
+  .adventure-feature-grid{grid-template-columns:1fr;gap:28px}
+  .adventure-feature-photo{aspect-ratio:4 / 3}
+  .adventure-feature-body{min-height:0;padding:13px 2px 2px}
+  .adventure-feature-body h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .adventure-feature,.adventure-feature-photo img,.adventure-feature-body button{transition:none!important}
+}
+
+/* ==========================================================
+   SAM'S VIP HOSTEL — REDISEÑO FORZADO DE TARJETAS DE AVENTURA
+   Estas reglas van al final para prevalecer sobre estilos previos.
+   ========================================================== */
+.adventure-page .adventure-feature-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:38px 26px !important;
+  align-items:start !important;
+}
+.adventure-page .adventure-feature{
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  overflow:visible !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  transform:none;
+  transition:transform .28s ease !important;
+}
+.adventure-page .adventure-feature:hover{
+  transform:translateY(-5px) !important;
+  box-shadow:none !important;
+}
+.adventure-page .adventure-feature-photo{
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:4 / 3 !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+  background:#e7e0cf !important;
+}
+.adventure-page .adventure-feature-photo img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  border-radius:0 !important;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease !important;
+}
+.adventure-page .adventure-feature:hover .adventure-feature-photo img{
+  transform:scale(1.055) !important;
+  filter:saturate(1.08) !important;
+}
+.adventure-page .adventure-feature-photo>span{
+  position:absolute !important;
+  left:12px !important;
+  top:12px !important;
+  border-radius:3px !important;
+  padding:6px 8px !important;
+  background:#f7f0df !important;
+  color:#101827 !important;
+  font-size:10px !important;
+}
+.adventure-page .adventure-feature-body{
+  display:flex !important;
+  flex:1 !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  min-height:0 !important;
+  padding:15px 3px 4px !important;
+}
+.adventure-page .adventure-feature-body>small{
+  color:#2349c7 !important;
+  font-size:9px !important;
+  line-height:1.5 !important;
+  letter-spacing:.13em !important;
+}
+.adventure-page .adventure-feature-body h3{
+  color:#101827 !important;
+  font-size:clamp(18px,1.55vw,22px) !important;
+  line-height:1.12 !important;
+  margin:7px 0 8px !important;
+}
+.adventure-page .adventure-feature-body p{
+  color:#596273 !important;
+  font-size:12px !important;
+  line-height:1.65 !important;
+  margin:0 !important;
+}
+.adventure-page .adventure-card-meta{display:flex !important;flex-wrap:wrap !important;gap:6px !important;margin:13px 0 10px !important}
+.adventure-page .adventure-card-meta span{
+  border:1px solid #d8d1c1 !important;
+  border-radius:30px !important;
+  background:transparent !important;
+  color:#24344b !important;
+  padding:5px 9px !important;
+  font-size:9px !important;
+}
+.adventure-page .adventure-feature-body button{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:30px !important;
+  padding:7px 12px !important;
+  border:0 !important;
+  border-radius:30px !important;
+  background:#101827 !important;
+  color:#fff !important;
+  font-size:10px !important;
+  transition:background .2s ease,transform .2s ease !important;
+}
+.adventure-page .adventure-feature-body button:hover{background:#2349c7 !important;transform:translateY(-1px) !important}
+@media(max-width:900px){
+  .adventure-page .adventure-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:32px 20px !important}
+}
+@media(max-width:600px){
+  .adventure-page .adventure-feature-grid{grid-template-columns:1fr !important;gap:28px !important}
+  .adventure-page .adventure-feature-photo{aspect-ratio:4 / 3 !important}
+  .adventure-page .adventure-feature-body{padding:13px 2px 2px !important}
+  .adventure-page .adventure-feature-body h3{font-size:20px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .adventure-page .adventure-feature,.adventure-page .adventure-feature-photo img,.adventure-page .adventure-feature-body button{transition:none !important}
+}
+
+/* --- Sam's: tipografía editorial para el encabezado "Resérvalas con Sam's" --- */
+
+
+.adventure-page .adventure-section-inner > .adventure-heading:first-child{
+  max-width: 760px !important;
+
+}
+.adventure-page .adventure-section-inner > .adventure-heading:first-child h2{
+  display: block !important;
+  max-width: 760px !important;
+  margin: 10px 0 12px !important;
+  color: #101827 !important;
+  font-family: "Anton", "Barlow Condensed", Impact, sans-serif !important;
+  font-size: clamp(64px, 8.2vw, 200px) !important; 
+  font-weight: 400 !important;
+  line-height: .84 !important;
+  letter-spacing: -.035em !important;
+  text-transform: uppercase !important;
+}
+.adventure-page .adventure-section-inner > .adventure-heading:first-child > span{
+  display: block !important;
+  color: #a52a16 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+}
+.adventure-page .adventure-section-inner > .adventure-heading:first-child p{
+  max-width: 560px !important;
+  color: #101827 !important;
+  font-size: 20px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+@media (max-width: 700px){
+  .adventure-page .adventure-section-inner > .adventure-heading:first-child h2{
+    font-size: clamp(54px, 13vw, 78px) !important;
+    line-height: .88 !important;
+  }
+}
+
+
+/* ==========================================================
+   SAM'S — ENCABEZADO DE RESERVAS: DOS LÍNEAS CONTROLADAS
+   Las imágenes se mantienen como rutas editables para añadirlas después.
+========================================================== */
+.adventure-page .adventure-booking-heading{
+  width:100% !important;
+  max-width:760px !important;
+  
+}
+.adventure-page .adventure-booking-heading .booking-display-title{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:10px 0 14px !important;
+  color:#101827 !important;
+  font-family:"Anton","Barlow Condensed",Impact,sans-serif !important;
+  font-size:clamp(66px,8.2vw,112px) !important;
+  font-weight:400 !important;
+  line-height:.84 !important;
+  letter-spacing:-.025em !important;
+  text-transform:uppercase !important;
+}
+.adventure-page .adventure-booking-heading .booking-display-title span{
+  display:block !important;
+  width:max-content !important;
+  max-width:100% !important;
+  white-space:nowrap !important;
+}
+.adventure-page .adventure-booking-heading>span{
+  display:block !important;
+  color:#a52a16 !important;
+  font-family:"DM Sans",sans-serif !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  letter-spacing:.16em !important;
+  text-transform:uppercase !important;
+}
+.adventure-page .adventure-booking-heading>p{
+  max-width:560px !important;
+  margin:0 !important;
+  color:#101827 !important;
+  font-size:14px !important;
+  line-height:1.55 !important;
+}
+@media(max-width:700px){
+  .adventure-page .adventure-booking-heading .booking-display-title{
+    font-size:clamp(48px,12.5vw,78px) !important;
+    line-height:.88 !important;
+  }
+}
+
+
+/* Ajuste final del título de reservas: más aire y sin rótulo superior */
+.adventure-page .adventure-booking-heading .booking-display-title{
+  line-height:1.02 !important;
+  gap:.035em !important;
+  margin-top:0 !important;
+}
+.adventure-page .adventure-booking-heading .booking-display-title span{
+  line-height:1.02 !important;
+}
+@media(max-width:700px){
+  .adventure-page .adventure-booking-heading .booking-display-title{
+    line-height:1.04 !important;
+    gap:.045em !important;
+  }
+  .adventure-page .adventure-booking-heading .booking-display-title span{
+    line-height:1.04 !important;
+  }
+}
+
+
+/* ==========================================================
+   CORRECCIÓN HOVER: LA TARJETA Y EL TEXTO NO SE DESPLAZAN
+   Solo se anima la fotografía dentro de su propio contenedor.
+========================================================== */
+.adventure-page .adventure-feature,
+.adventure-page .adventure-feature:hover{
+  transform:none !important;
+  box-shadow:none !important;
+  transition:none !important;
+}
+.adventure-page .adventure-feature-body,
+.adventure-page .adventure-feature:hover .adventure-feature-body{
+  transform:none !important;
+  transition:none !important;
+}
+.adventure-page .adventure-feature-photo{
+  overflow:hidden !important;
+}
+.adventure-page .adventure-feature-photo img{
+  transform:scale(1) !important;
+  transform-origin:center center !important;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s ease !important;
+  will-change:transform;
+}
+.adventure-page .adventure-feature:hover .adventure-feature-photo img{
+  transform:scale(1.045) !important;
+  filter:saturate(1.06) !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .adventure-page .adventure-feature-photo img{
+    transition:none !important;
+  }
+}
+
+
+/* TARJETAS DE AVENTURAS: ALINEACIÓN Y DIFICULTAD */
+.adventure-page .adventure-feature-grid{align-items:stretch !important;grid-auto-rows:1fr !important;}
+.adventure-page .adventure-feature{height:100% !important;display:flex !important;flex-direction:column !important;align-self:stretch !important;}
+.adventure-page .adventure-feature-body{display:flex !important;flex:1 1 auto !important;flex-direction:column !important;align-items:flex-start !important;min-height:260px !important;height:100% !important;}
+.adventure-page .adventure-feature-body h3{min-height:2.7em !important;}
+.adventure-page .adventure-feature-body p{min-height:3.4em !important;flex:0 0 auto !important;}
+.adventure-page .adventure-card-meta{display:flex !important;align-items:center !important;flex-wrap:wrap !important;gap:8px !important;width:100% !important;min-height:32px !important;margin:auto 0 12px !important;padding-top:12px !important;}
+.adventure-page .adventure-card-meta .difficulty-pill{display:inline-flex !important;align-items:center !important;gap:7px !important;min-height:28px !important;padding:5px 9px !important;border:1px solid #d8d1c1 !important;border-radius:30px !important;background:transparent !important;color:#101827 !important;}
+.adventure-page .difficulty-label{color:#667085 !important;font-family:"DM Sans",sans-serif !important;font-size:8px !important;font-weight:800 !important;letter-spacing:.06em !important;text-transform:uppercase !important;}
+.adventure-page .difficulty-dots{display:inline-flex !important;align-items:center !important;gap:3px !important;}
+.adventure-page .difficulty-dots i{display:block !important;width:7px !important;height:7px !important;border:1px solid #101827 !important;border-radius:50% !important;background:transparent !important;}
+.adventure-page .difficulty-dots i.active{background:#101827 !important;}
+.adventure-page .adventure-card-meta .difficulty-text{color:#101827 !important;font-size:9px !important;font-weight:800 !important;}
+.adventure-page .adventure-card-meta .activity-type{display:inline-flex !important;align-items:center !important;min-height:28px !important;padding:5px 10px !important;border:1px solid #d8d1c1 !important;border-radius:30px !important;color:#24344b !important;background:transparent !important;font-size:9px !important;}
+.adventure-page .adventure-feature-body>button{margin-top:0 !important;flex:0 0 auto !important;align-self:flex-start !important;}
+@media(max-width:700px){.adventure-page .adventure-feature-body{min-height:0 !important;}.adventure-page .adventure-feature-body h3,.adventure-page .adventure-feature-body p{min-height:0 !important;}.adventure-page .adventure-card-meta{margin-top:18px !important;}}
+
+
+/* Tarjetas de actividades: exactamente una fila con dificultad + acción */
+.adventure-page .adventure-feature-body{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:15px 3px 4px !important;
+}
+.adventure-page .adventure-feature-body h3{
+  min-height:0 !important;
+  margin:7px 0 8px !important;
+}
+.adventure-page .adventure-feature-body p{
+  min-height:0 !important;
+  flex:0 0 auto !important;
+  margin-bottom:14px !important;
+}
+.adventure-page .adventure-card-actions{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex-wrap:wrap !important;
+  gap:8px !important;
+  width:100% !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.adventure-page .adventure-card-actions .difficulty-pill{
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px !important;
+  min-height:32px !important;
+  padding:5px 12px !important;
+  border:1px solid #d8d1c1 !important;
+  border-radius:30px !important;
+  background:transparent !important;
+  color:#101827 !important;
+}
+.adventure-page .adventure-card-actions .difficulty-dots{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:3px !important;
+}
+.adventure-page .adventure-card-actions .difficulty-dots i{
+  display:block !important;
+  width:7px !important;
+  height:7px !important;
+  border:1px solid #101827 !important;
+  border-radius:50% !important;
+  background:transparent !important;
+}
+.adventure-page .adventure-card-actions .difficulty-dots i.active{
+  background:#101827 !important;
+}
+.adventure-page .adventure-card-actions .difficulty-text{
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  color:#101827 !important;
+  font-family:"DM Sans",sans-serif !important;
+  font-size:10px !important;
+  font-weight:800 !important;
+  letter-spacing:.04em !important;
+  text-transform:uppercase !important;
+  white-space:nowrap !important;
+}
+.adventure-page .adventure-card-actions>button{
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:32px !important;
+  margin:0 !important;
+  padding:7px 13px !important;
+  border:0 !important;
+  border-radius:30px !important;
+  background:#081321 !important;
+  color:#f7f0dc !important;
+  font-family:"DM Sans",sans-serif !important;
+  font-size:10px !important;
+  font-weight:800 !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+}
+.adventure-page .adventure-card-actions>button:hover{
+  background:#1b2b42 !important;
+}
+
+
+
+/* ==========================================================
+   FIX REAL — ESPACIADOS DE TARJETAS + BANNER ENCUENTRA TU AVENTURA
+   Reglas basadas en los selectores que usa AdventureSection.jsx.
+   Se colocan al final para prevalecer sobre los estilos anteriores.
+========================================================== */
+
+/* 1) Las tarjetas no reservan altura artificial para sus textos */
+.adventure-page .adventure-feature-grid {
+  align-items: start !important;
+  grid-auto-rows: auto !important;
+  row-gap: 34px !important;
+}
+
+.adventure-page .adventure-feature,
+.adventure-page .adventure-feature:hover {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.adventure-page .adventure-feature-body {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 14px 3px 0 !important;
+}
+
+.adventure-page .adventure-feature-body h3 {
+  min-height: 0 !important;
+  margin: 7px 0 8px !important;
+}
+
+.adventure-page .adventure-feature-body p {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  margin: 0 0 12px !important;
+}
+
+.adventure-page .adventure-card-meta {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+}
+
+.adventure-page .adventure-feature-body > button {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+/* 2) Banner amarillo: título a la izquierda y filtros a la derecha */
+.adventure-page .adventure-filter-block {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: initial !important;
+  gap: clamp(28px, 4vw, 64px) !important;
+  width: 100% !important;
+  min-height: 520px !important;
+  margin: 32px 0 40px !important;
+  padding: clamp(42px, 6vw, 90px) clamp(28px, 7.5vw, 120px) !important;
+  border: 0 !important;
+  background: #e8ed38 !important;
+  overflow: hidden !important;
+}
+
+.adventure-page .adventure-filter-title {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.adventure-page .adventure-filter-title h2 {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: #081321 !important;
+  font-family: Impact, "Arial Narrow", sans-serif !important;
+  font-size: clamp(76px, 10.2vw, 160px) !important;
+  font-weight: 900 !important;
+  line-height: .90 !important;
+  letter-spacing: -.035em !important;
+  text-transform: uppercase !important;
+}
+
+.adventure-page .adventure-filter-title h2 span {
+  display: block !important;
+  white-space: nowrap !important;
+}
+
+.adventure-page .adventure-filter-title .filter-title-solid {
+  color: #081321 !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+.adventure-page .adventure-filter-title .filter-title-outline {
+  color: transparent !important;
+  -webkit-text-stroke: 2px #081321 !important;
+}
+
+.adventure-page .adventure-filters {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-content: center !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.adventure-page .adventure-filters button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-height: 64px !important;
+  padding: 0 22px !important;
+  border: 2px solid #081321 !important;
+  border-radius: 40px !important;
+  background: transparent !important;
+  color: #081321 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: clamp(14px, 1.2vw, 20px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  transition: background .2s ease, color .2s ease, transform .2s ease !important;
+}
+
+.adventure-page .adventure-filters button span {
+  font-size: 1.2em !important;
+  line-height: 1 !important;
+}
+
+.adventure-page .adventure-filters button:hover,
+.adventure-page .adventure-filters button.active {
+  background: #081321 !important;
+  color: #e8ed38 !important;
+  border-color: #081321 !important;
+}
+
+.adventure-page .adventure-filters button:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* 3) Tablet y móvil: se conserva el mismo diseño, apilado sin desbordes */
+@media (max-width: 900px) {
+  .adventure-page .adventure-filter-block {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+    gap: 32px !important;
+    padding: 52px 6% !important;
+  }
+
+  .adventure-page .adventure-filter-title h2 {
+    font-size: clamp(76px, 13vw, 120px) !important;
+  }
+
+  .adventure-page .adventure-filters button {
+    min-height: 54px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .adventure-page .adventure-filter-block {
+    margin: 26px 0 32px !important;
+    padding: 42px 22px !important;
+    gap: 25px !important;
+  }
+
+  .adventure-page .adventure-filter-title h2 {
+    font-size: clamp(62px, 15vw, 90px) !important;
+    line-height: .86 !important;
+  }
+
+  .adventure-page .adventure-filter-title .filter-title-outline {
+    -webkit-text-stroke-width: 1.5px !important;
+  }
+
+  .adventure-page .adventure-filters {
+    gap: 9px !important;
+  }
+
+  .adventure-page .adventure-filters button {
+    min-height: 46px !important;
+    padding: 0 15px !important;
+    font-size: 13px !important;
+  }
+}
+
+
+/* GARANTÍA DE ANCHO COMPLETO EN LAS SECCIONES DE AVENTURAS */
+.adventure-page,
+.adventure-page .adventure-section-inner,
+.adventure-page .adventure-filter-block,
+.adventure-page .adventure-feature-grid,
+.adventure-page .adventure-compare-heading,
+.adventure-page .adventure-table-wrap,
+.adventure-page .destination-grid,
+.adventure-page .adventure-steps,
+.adventure-page .adventure-booking {
+  width:100% !important;
+  max-width:none !important;
+}
+.adventure-page .adventure-section-inner {
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+
+
+
+/* ==========================================================
+   FIX DEFINITIVO DE ANCHO — AVENTURAS A TODO EL ANCHO
+   El ancho se estaba limitando en el CONTENEDOR PADRE (.section),
+   no solamente en .adventure-section-inner.
+========================================================== */
+
+/* Elimina el padding lateral heredado de .section en la sección de aventuras */
+section.adventure-section,
+.adventure-section.section,
+.section.adventure-section {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* El contenido interior ocupa todo el ancho disponible */
+.adventure-section-inner,
+.adventure-page .adventure-section-inner {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 40px 20px 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Evita que los bloques internos vuelvan a quedar encerrados */
+.adventure-page,
+.adventure-page .adventure-feature-grid,
+.adventure-page .adventure-filter-block,
+.adventure-page .adventure-compare-heading,
+.adventure-page .adventure-table-wrap,
+.adventure-page .destination-grid,
+.adventure-page .adventure-steps,
+.adventure-page .adventure-booking {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Mantiene el padding pedido sin provocar desbordamiento horizontal */
+.adventure-page *,
+.adventure-section-inner * {
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   AJUSTE FINAL GLOBAL — ANCHO REAL DE PÁGINA Y BANNER FULL-BLEED
+   Mantiene gutters de 20px para el contenido, pero permite que
+   el bloque amarillo llegue hasta ambos bordes del viewport.
+========================================================== */
+
+html,
+body,
+#root,
+.website {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.website {
+  overflow-x: clip;
+}
+
+/* Las secciones conservan el ancho completo; el padding solo
+   separa el contenido, no reduce el fondo de la sección. */
+.section,
+.adventure-section,
+section.adventure-section {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Contenedor del catálogo: gutters internos solicitados */
+.adventure-section-inner,
+.adventure-page .adventure-section-inner {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 40px 20px 20px;
+  box-sizing: border-box;
+}
+
+/* Grillas ocupan todo el ancho interior disponible */
+.adventure-page .adventure-feature-grid,
+.adventure-page .destination-grid,
+.adventure-page .adventure-compare-heading,
+.adventure-page .adventure-table-wrap,
+.adventure-page .adventure-steps,
+.adventure-page .adventure-booking {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Banner amarillo: rompe los 20px del contenedor y llega
+   exactamente a los bordes de la pantalla. */
+.adventure-page .adventure-filter-block {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: clamp(24px, 4vw, 64px) !important;
+
+  position: relative;
+  width: calc(100% + 40px) !important;
+  max-width: none !important;
+  margin: 32px -20px 40px !important;
+  padding: clamp(42px, 6vw, 90px) clamp(28px, 7.5vw, 120px) !important;
+
+  min-height: 520px !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  background: #e8ed38 !important;
+  overflow: hidden !important;
+}
+
+/* Título y filtros no deben forzar desbordamiento */
+.adventure-page .adventure-filter-title,
+.adventure-page .adventure-filters {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.adventure-page .adventure-filter-title h2 {
+  max-width: 100% !important;
+}
+
+.adventure-page .adventure-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+/* Asegura que cada tarjeta mantenga su propio alto y que sus
+   controles queden juntos, sin desplazar el texto al hacer hover. */
+.adventure-page .adventure-feature-grid {
+  align-items: start !important;
+  grid-auto-rows: auto !important;
+  row-gap: 34px !important;
+}
+
+.adventure-page .adventure-feature,
+.adventure-page .adventure-feature:hover,
+.adventure-page .destination-card,
+.adventure-page .destination-card:hover {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+  transform: none !important;
+}
+
+.adventure-page .adventure-feature-body {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.adventure-page .adventure-feature-body h3,
+.adventure-page .adventure-feature-body p {
+  min-height: 0 !important;
+}
+
+.adventure-page .adventure-feature-body p {
+  flex: 0 0 auto !important;
+}
+
+.adventure-page .adventure-card-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .adventure-page .adventure-filter-block {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+    gap: 32px !important;
+    padding: 52px 6% !important;
+  }
+}
+
+/* Móvil: el banner también llega de borde a borde */
+@media (max-width: 600px) {
+  .adventure-section-inner,
+  .adventure-page .adventure-section-inner {
+    padding: 40px 20px 20px !important;
+  }
+
+  .adventure-page .adventure-filter-block {
+    width: calc(100% + 40px) !important;
+    margin: 26px -20px 32px !important;
+    padding: 42px 22px !important;
+    gap: 25px !important;
+  }
+}
+
+
+
+/* ==========================================================
+   SISTEMA GLOBAL DE ANCHO Y ESPACIADO
+   Los fondos de las secciones llegan a los bordes de la pantalla.
+   El contenido conserva 40px arriba y 20px a los demás lados.
+========================================================== */
+html,
+body,
+#root,
+.website {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.website {
+  overflow-x: clip !important;
+}
+
+/* Secciones normales: fondo full-bleed con espacio interior uniforme */
+section.section:not(.adventure-section) {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 40px 20px 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Aventuras: el fondo exterior no recibe padding.
+   El padding pertenece exclusivamente al contenido interior. */
+section.adventure-section {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+section.adventure-section > .adventure-section-inner,
+.adventure-page .adventure-section-inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 40px 20px 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Hero, contacto y footer conservan sus composiciones propias;
+   sus fondos siguen ocupando el ancho completo. */
+.hero,
+.contact-section,
+.site-footer {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* En móvil se mantiene el mismo gutter solicitado */
+@media (max-width: 700px) {
+  section.section:not(.adventure-section) {
+    padding: 40px 20px 20px !important;
+  }
+
+  section.adventure-section > .adventure-section-inner,
+  .adventure-page .adventure-section-inner {
+    padding: 40px 20px 20px !important;
+  }
+}
+
+
+
+/* ==========================================================
+   SAM'S VIP HOSTEL — MÁRGENES LATERALES Y CONTENIDO CENTRADO
+   Los fondos de las secciones siguen ocupando el 100% del ancho.
+   Solo se amplía el espacio entre el contenido y los bordes.
+========================================================== */
+
+:root {
+  --page-gutter: clamp(28px, 6.5vw, 110px);
+}
+
+/* Secciones generales: el fondo no se encoge; aumenta el margen
+   visual entre el contenido y los bordes laterales. */
+section.section:not(.adventure-section) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: var(--page-gutter) !important;
+  padding-right: var(--page-gutter) !important;
+  box-sizing: border-box !important;
+}
+
+/* El contenido de Aventuras queda alineado con el resto de la página. */
+section.adventure-section > .adventure-section-inner,
+.adventure-page .adventure-section-inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: var(--page-gutter) !important;
+  padding-right: var(--page-gutter) !important;
+  box-sizing: border-box !important;
+}
+
+/* El bloque amarillo conserva su efecto de borde a borde,
+   compensando el nuevo margen lateral del contenido. */
+.adventure-page .adventure-filter-block {
+  width: calc(100% + 2 * var(--page-gutter)) !important;
+  margin-left: calc(-1 * var(--page-gutter)) !important;
+  margin-right: calc(-1 * var(--page-gutter)) !important;
+}
+
+/* En pantallas pequeñas se reduce el margen para no comprimir
+   demasiado las tarjetas ni los textos. */
+@media (max-width: 700px) {
+  :root {
+    --page-gutter: 22px;
+  }
+
+  section.section:not(.adventure-section) {
+    padding-left: var(--page-gutter) !important;
+    padding-right: var(--page-gutter) !important;
+  }
+
+  section.adventure-section > .adventure-section-inner,
+  .adventure-page .adventure-section-inner {
+    padding-left: var(--page-gutter) !important;
+    padding-right: var(--page-gutter) !important;
+  }
+
+  .adventure-page .adventure-filter-block {
+    width: calc(100% + 2 * var(--page-gutter)) !important;
+    margin-left: calc(-1 * var(--page-gutter)) !important;
+    margin-right: calc(-1 * var(--page-gutter)) !important;
+  }
+}
+
+
+
+/* ==========================================================
+   COMPARA DE UN VISTAZO — RECONSTRUCCIÓN SEGÚN LA REFERENCIA
+   Esta sección es independiente del resto de .adventure-page.
+========================================================== */
+.adventure-page .adventure-compare-section {
+  position: relative !important;
+  isolation: isolate !important;
+  display: block !important;
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 44px 0 58px !important;
+  background: #12243b !important;
+  color: #f7f0dc !important;
+  box-sizing: border-box !important;
+}
+
+.adventure-page .adventure-compare-content {
+  width: 84% !important;
+  max-width: 1600px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.adventure-page .adventure-compare-heading {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 62px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  color: #f7f0dc !important;
+}
+
+.adventure-page .adventure-compare-heading .compare-number {
+  display: block !important;
+  margin: 0 0 18px !important;
+  color: #00d3d7 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+}
+
+.adventure-page .adventure-compare-heading h2 {
+  margin: 0 0 14px !important;
+  color: #f7f0dc !important;
+  font-family: Anton, Impact, "Arial Narrow", sans-serif !important;
+  font-size: clamp(52px, 6.7vw, 104px) !important;
+  font-weight: 400 !important;
+  line-height: .98 !important;
+  letter-spacing: .3px !important;
+  text-transform: uppercase !important;
+}
+
+.adventure-page .adventure-compare-heading p {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 18px 0 0 !important;
+  color: #aeb9c7 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: clamp(15px, 1.25vw, 21px) !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+}
+
+.adventure-page .adventure-compare-section .adventure-table-wrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  border: 0 !important;
+  border-top: 2px solid #f7f0dc !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+
+.adventure-page .adventure-compare-section .adventure-table {
+  width: 100% !important;
+  min-width: 900px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+  text-align: left !important;
+  background: transparent !important;
+  color: #f7f0dc !important;
+}
+
+.adventure-page .adventure-compare-section .adventure-table th {
+  padding: 22px 12px 20px !important;
+  background: transparent !important;
+  color: #00d3d7 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(247,240,220,.18) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.8px !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+}
+
+.adventure-page .adventure-compare-section .adventure-table td {
+  padding: 18px 12px 20px !important;
+  background: transparent !important;
+  color: #f7f0dc !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(247,240,220,.16) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+  vertical-align: top !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+.adventure-page .adventure-compare-section .adventure-table th:nth-child(1),
+.adventure-page .adventure-compare-section .adventure-table td:nth-child(1) { width: 23% !important; }
+.adventure-page .adventure-compare-section .adventure-table th:nth-child(2),
+.adventure-page .adventure-compare-section .adventure-table td:nth-child(2) { width: 16% !important; }
+.adventure-page .adventure-compare-section .adventure-table th:nth-child(3),
+.adventure-page .adventure-compare-section .adventure-table td:nth-child(3) { width: 13% !important; }
+.adventure-page .adventure-compare-section .adventure-table th:nth-child(4),
+.adventure-page .adventure-compare-section .adventure-table td:nth-child(4) { width: 31% !important; }
+.adventure-page .adventure-compare-section .adventure-table th:nth-child(5),
+.adventure-page .adventure-compare-section .adventure-table td:nth-child(5) { width: 17% !important; }
+
+.adventure-page .adventure-compare-section .adventure-table td:first-child strong {
+  display: block !important;
+  color: #f7f0dc !important;
+  font-family: "Barlow Condensed", Anton, sans-serif !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  text-transform: uppercase !important;
+}
+
+.adventure-page .adventure-compare-section .adventure-table td:first-child small {
+  display: block !important;
+  margin-top: 6px !important;
+  color: #aeb9c7 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+.adventure-page .compare-level-dots {
+  display: inline-flex !important;
+  gap: 4px !important;
+  margin-right: 10px !important;
+  vertical-align: middle !important;
+}
+
+.adventure-page .compare-level-dots i {
+  display: block !important;
+  width: 11px !important;
+  height: 11px !important;
+  border: 2px solid #e8ed38 !important;
+  border-radius: 50% !important;
+}
+
+.adventure-page .compare-level-dots i.active {
+  background: #e8ed38 !important;
+}
+
+.adventure-page .compare-level-label {
+  display: inline !important;
+  color: #f7f0dc !important;
+  font-size: 17px !important;
+}
+
+.adventure-page .adventure-compare-section .compare-reserve-link {
+  display: inline !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #f7f0dc !important;
+  font: inherit !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+.adventure-page .adventure-compare-section .compare-reserve-link:hover {
+  color: #e8ed38 !important;
+}
+
+@media (max-width: 900px) {
+  .adventure-page .adventure-compare-content { width: 90% !important; }
+  .adventure-page .adventure-compare-heading { margin-bottom: 42px !important; }
+  .adventure-page .adventure-compare-section .adventure-table { min-width: 850px !important; }
+}
+
+@media (max-width: 600px) {
+  .adventure-page .adventure-compare-content { width: calc(100% - 40px) !important; }
+  .adventure-page .adventure-compare-heading h2 { font-size: clamp(44px, 12vw, 68px) !important; }
+  .adventure-page .adventure-compare-heading { margin-bottom: 32px !important; }
+}
+
+
+/* AJUSTE: eliminar la franja clara entre el banner amarillo y la comparación */
+.adventure-page .adventure-filter-block {
+  margin-bottom: 0 !important;
+}
+
+.adventure-page .adventure-compare-section {
+  margin-top: 0 !important;
 }

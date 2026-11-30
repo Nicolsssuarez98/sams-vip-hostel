@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 
 const adventures = [
-  { id:"suarez", name:{es:"Rafting en el Río Suárez",en:"Rafting on the Suárez River"}, intro:{es:"Rápidos clase IV–V",en:"Class IV–V rapids"}, description:{es:"El día de agua grande: una hora de carretera y luego rápidos donde rema todo el bote.",en:"A big-water day: about an hour on the road, followed by rapids where everyone paddles."}, level:"deep", kind:"water", duration:{es:"1,5–3 horas en el agua; reserva casi todo el día.",en:"1.5–3 hours on the water; allow almost a full day."}, image:"/images/activities/rafting-suarez.jpg", booking:true },
-  { id:"parapente", name:{es:"Parapente en el Cañón del Chicamocha",en:"Paragliding in Chicamocha Canyon"}, intro:{es:"Vuelo biplaza · sin experiencia",en:"Tandem flight · no experience needed"}, description:{es:"Unos pasos de carrera en Dos Ventanas y debajo de tus pies solo queda cañón.",en:"A few running steps at Dos Ventanas, and the canyon opens beneath your feet."}, level:"more", kind:"air", duration:{es:"20–30 minutos en el cañón; en Curití, 12–15 minutos.",en:"20–30 minutes in the canyon; 12–15 minutes in Curití."}, image:"/images/activities/paragliding.jpg", booking:true },
+  { id:"suarez", name:{es:"Rafting en el Río Suárez",en:"Rafting on the Suárez River"}, intro:{es:"Rápidos clase IV–V",en:"Class IV–V rapids"}, description:{es:"El día de agua grande: una hora de carretera y luego rápidos donde rema todo el bote.",en:"A big-water day: about an hour on the road, followed by rapids where everyone paddles."}, level:"deep", kind:"water", duration:{es:"1,5–3 horas en el agua; reserva casi todo el día.",en:"1.5–3 hours on the water; allow almost a full day."}, image:"/images/activities/rafting-suarez-1280.avif", booking:true },
+  { id:"parapente", name:{es:"Parapente en el Cañón del Chicamocha",en:"Paragliding in Chicamocha Canyon"}, intro:{es:"Vuelo biplaza · sin experiencia",en:"Tandem flight · no experience needed"}, description:{es:"Unos pasos de carrera en Dos Ventanas y debajo de tus pies solo queda cañón.",en:"A few running steps at Dos Ventanas, and the canyon opens beneath your feet."}, level:"more", kind:"air", duration:{es:"20–30 minutos en el cañón; en Curití, 12–15 minutos.",en:"20–30 minutes in the canyon; 12–15 minutes in Curití."}, image:"/images/activities/paragliding-776.avif", booking:true },
   { id:"tubing", name:{es:"Tubing en el Río Fonce",en:"Tubing on the Fonce River"}, intro:{es:"Tu propio neumático, rápidos de verdad",en:"Your own tube, real rapids"}, description:{es:"El mismo río del rafting en el Fonce, pero esta vez el bote eres tú.",en:"The same Fonce River as the rafting trip, but this time you are the boat."}, level:"start", kind:"water", duration:{es:"Aproximadamente 3 horas; confirmar con el operador.",en:"Approximately 3 hours; confirm with the operator."}, image:"/images/activities/river-tubing.jpg", booking:true },
   { id:"fonce", name:{es:"Rafting en el Río Fonce",en:"Rafting on the Fonce River"}, intro:{es:"Clase II–III · ideal para la primera vez",en:"Class II–III · great for first-timers"}, description:{es:"El río de la casa: rápidos movidos, paradas para nadar y llegada junto al parque.",en:"The local river: lively rapids, swimming stops and a finish beside the park."}, level:"start", kind:"water", duration:{es:"1–1,5 horas en el agua; 2–3 horas en total.",en:"1–1.5 hours on the water; 2–3 hours total."}, image:"/images/activities/rafting-fonce.jpg", booking:true },
   { id:"bungee", name:{es:"Bungee cerca de San Gil",en:"Bungee near San Gil"}, intro:{es:"70 m o 140 m: tú decides",en:"70 m or 140 m: you decide"}, description:{es:"Diez segundos de física y un día entero contándolo.",en:"Ten seconds of physics and a whole day of stories."}, level:"deep", kind:"air", duration:{es:"Alrededor de una hora en el sitio; confirmar.",en:"Around one hour on site; confirm."}, image:"/images/activities/bungee.jpg", booking:true },
@@ -19,7 +19,7 @@ const destinations = [
 ];
 
 const words = {
- es:{eyebrow:"AVENTURAS · DESDE LA RECEPCIÓN",title:"Rema. Vuela. Salta. Gatea.",intro:"12 formas de pasar el día en San Gil: experiencias que puedes consultar con recepción y lugares para explorar por tu cuenta. Compara con honestidad el tipo de aventura, el nivel y el tiempo estimado.",explore:"Encuentra tu aventura",reserve:"Consultar disponibilidad",bookTitle:"Resérvalas con SamS",bookIntro:"Las actividades las operan empresas locales. Recepción consulta fechas, grupo, precio vigente y qué incluye. La confirmación se realiza directamente con el operador.",level:"Nivel",type:"Tipo",duration:"Duración estimada",action:"Reserva",ask:"Pregunta en recepción",start:"Para empezar",more:"Con más ganas",deep:"A fondo",water:"Agua",air:"Aire",underground:"Bajo tierra",social:"Social",filters:["Todas","Pura adrenalina","Agua y aventura","Paisajes y naturaleza","Algo social","Algo tranquilo"],compare:"Compara de un vistazo",compareIntro:"Tiempos y condiciones según la información de los operadores; confírmalos siempre para tu fecha.",selfTitle:"Explora por tu cuenta",selfIntro:"Días más tranquilos, buses locales y zapatos para caminar. Pregunta en recepción por horarios y cómo llegar.",self:"Explóralo por tu cuenta",stepsTitle:"Cómo se reserva una aventura",steps:[["Cuéntanos qué quieres","Elige actividades, fecha y tamaño del grupo. La consulta llega a recepción en un solo mensaje."],["Recepción consulta al operador","Te confirmamos qué opera ese día, el precio actual, la recogida y qué llevar."],["Tú confirmas — o no","Esta web no confirma reservas. El nivel del río y el viento pueden cambiar los planes."]],formTitle:"Consulta tus aventuras",formIntro:"Los precios dependen del operador, la fecha y el grupo. Elige una o varias experiencias y te confirmaremos las condiciones actuales.",activities:"Aventuras con SamS",independent:"Para explorar por tu cuenta",date:"Fecha preferida",flexible:"Déjala vacía si tienes flexibilidad",people:"Personas",name:"Tu nombre (opcional)",stay:"También quiero cama o habitación en SamS",questions:"Preguntas para recepción (opcional)",message:"Tu mensaje",choose:"Elige al menos una aventura y verás aquí el mensaje.",send:"Enviar por WhatsApp",email:"Prefiero enviarlo por correo",disclaimer:"Al enviar se abrirá WhatsApp con el mensaje listo. Nada queda reservado hasta que recepción responda y confirme.",difficulty:"Nivel",category:"Categoría",all:"Todas",copy:"Copiar mensaje",copied:"Mensaje copiado",footer:"Vive la aventura allá afuera. Vuelve a casa aquí arriba."},
+ es:{eyebrow:"",title:"Rema. Vuela. Salta. Gatea.",intro:"12 formas de pasar el día en San Gil: experiencias que puedes consultar con recepción y lugares para explorar por tu cuenta. Compara con honestidad el tipo de aventura, el nivel y el tiempo estimado.",explore:"Encuentra tu aventura",reserve:"Consultar disponibilidad",bookTitle:"Resérvalas con SamS",bookIntro:"Las actividades las operan empresas locales. Recepción consulta fechas, grupo, precio vigente y qué incluye. La confirmación se realiza directamente con el operador.",level:"Nivel",type:"Tipo",duration:"Duración estimada",action:"Reserva",ask:"Pregunta en recepción",start:"Para empezar",more:"Con más ganas",deep:"A fondo",water:"Agua",air:"Aire",underground:"Bajo tierra",social:"Social",filters:["Todas","Pura adrenalina","Agua y aventura","Paisajes y naturaleza","Algo social","Algo tranquilo"],compare:"Compara de un vistazo",compareIntro:"Tiempos y condiciones según la información de los operadores; confírmalos siempre para tu fecha.",selfTitle:"Explora por tu cuenta",selfIntro:"Días más tranquilos, buses locales y zapatos para caminar. Pregunta en recepción por horarios y cómo llegar.",self:"Explóralo por tu cuenta",stepsTitle:"Cómo se reserva una aventura",steps:[["Cuéntanos qué quieres","Elige actividades, fecha y tamaño del grupo. La consulta llega a recepción en un solo mensaje."],["Recepción consulta al operador","Te confirmamos qué opera ese día, el precio actual, la recogida y qué llevar."],["Tú confirmas — o no","Esta web no confirma reservas. El nivel del río y el viento pueden cambiar los planes."]],formTitle:"Consulta tus aventuras",formIntro:"Los precios dependen del operador, la fecha y el grupo. Elige una o varias experiencias y te confirmaremos las condiciones actuales.",activities:"Aventuras con SamS",independent:"Para explorar por tu cuenta",date:"Fecha preferida",flexible:"Déjala vacía si tienes flexibilidad",people:"Personas",name:"Tu nombre (opcional)",stay:"También quiero cama o habitación en SamS",questions:"Preguntas para recepción (opcional)",message:"Tu mensaje",choose:"Elige al menos una aventura y verás aquí el mensaje.",send:"Enviar por WhatsApp",email:"Prefiero enviarlo por correo",disclaimer:"Al enviar se abrirá WhatsApp con el mensaje listo. Nada queda reservado hasta que recepción responda y confirme.",difficulty:"Nivel",category:"Categoría",all:"Todas",copy:"Copiar mensaje",copied:"Mensaje copiado",footer:"Vive la aventura allá afuera. Vuelve a casa aquí arriba."},
  en:{eyebrow:"ADVENTURES · FROM RECEPTION",title:"Paddle. Fly. Jump. Crawl.",intro:"12 ways to spend the day in San Gil: experiences to enquire about at reception and places to explore on your own. Compare the adventure type, level and estimated time.",explore:"Find your adventure",reserve:"Check availability",bookTitle:"Book with SamS",bookIntro:"Activities are operated by local companies. Reception checks dates, group size, current price and inclusions. Confirmation is made directly with the operator.",level:"Level",type:"Type",duration:"Estimated duration",action:"Booking",ask:"Ask at reception",start:"Getting started",more:"Up for more",deep:"Full-on",water:"Water",air:"Air",underground:"Underground",social:"Social",filters:["All","Pure adrenaline","Water & adventure","Scenery & nature","Something social","Something relaxed"],compare:"Compare at a glance",compareIntro:"Times and conditions are based on operator information; always confirm for your date.",selfTitle:"Explore on your own",selfIntro:"Slower days, local buses and walking shoes. Ask reception for schedules and directions.",self:"Explore independently",stepsTitle:"How to book an adventure",steps:[["Tell us what you want","Choose activities, date and group size. Your enquiry reaches reception in one message."],["Reception checks with the operator","We confirm what runs that day, current price, pickup and what to bring."],["You decide whether to confirm","This website does not confirm bookings. River levels and wind can change plans."]],formTitle:"Ask about your adventures",formIntro:"Prices depend on the operator, date and group. Choose one or more experiences and we will confirm current conditions.",activities:"Adventures with SamS",independent:"Explore independently",date:"Preferred date",flexible:"Leave blank if you are flexible",people:"People",name:"Your name (optional)",stay:"I am also interested in a bed or room at SamS",questions:"Questions for reception (optional)",message:"Your message",choose:"Choose at least one adventure to preview your message.",send:"Send by WhatsApp",email:"I prefer to email",disclaimer:"WhatsApp opens with your message ready. Nothing is booked until reception replies and confirms.",difficulty:"Level",category:"Category",all:"All",copy:"Copy message",copied:"Message copied",footer:"Adventure out there. Come home up here."}
 };
 
@@ -46,6 +46,7 @@ export default function AdventureSection({language="es"}) {
  const toggle=(id)=>setSelected(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);
  const filters=[["all",t.filters[0]],["adrenaline",t.filters[1]],["water",t.filters[2]],["nature",t.filters[3]],["social",t.filters[4]],["relaxed",t.filters[5]]];
  const levelLabel=(a)=>labels[a.level];
+ const difficultyCount=(a)=>a.level==="start"?1:a.level==="more"?2:3;
  return <section className="adventure-page" id="aventuras" style={{ scrollMarginTop: "100px" }}>
   <div className="adventure-hero">
    <div className="adventure-hero-copy">
@@ -91,16 +92,67 @@ export default function AdventureSection({language="es"}) {
    </div>
   </div>
   <div className="adventure-section-inner">
-   <div className="adventure-heading"><span>01 / {t.eyebrow}</span><h2>{t.bookTitle}</h2><p>{t.bookIntro}</p></div>
+   <div className="adventure-heading adventure-booking-heading">
+     <span>01 / {t.eyebrow}</span>
+     <h2 className="booking-display-title">
+      {language === "es" ? (
+       <><span>RESÉRVALAS</span><span>CON SAM'S</span></>
+      ) : (
+       <><span>BOOK WITH</span><span>SAM'S</span></>
+      )}
+     </h2>
+     <p>{t.bookIntro}</p>
+    </div>
    <div className="adventure-feature-grid">
     {adventures.map((a,i)=><article className="adventure-feature" key={a.id}>
      <div className="adventure-feature-photo"><img src={a.image} alt={text(a.name)} loading="lazy" onError={e=>{e.currentTarget.style.display="none";}}/><span>{String(i+1).padStart(2,"0")}</span></div>
-     <div className="adventure-feature-body"><small>{text(a.intro)}</small><h3>{text(a.name)}</h3><p>{text(a.description)}</p><div className="adventure-card-meta"><span>{levelLabel(a)}</span><span>{labels[a.kind]}</span></div><button onClick={()=>{toggle(a.id);document.getElementById("consulta-aventuras")?.scrollIntoView({behavior:"smooth"});}}>{selected.includes(a.id)?(language==="es"?"✓ Añadida":"✓ Added"):(a.booking?t.reserve:t.ask)} ↗</button></div>
+     <div className="adventure-feature-body">
+      <small>{text(a.intro)}</small>
+      <h3>{text(a.name)}</h3>
+      <p>{text(a.description)}</p>
+      <div className="adventure-card-meta">
+       <span className="difficulty-pill">
+        <span className="difficulty-label">{t.level}</span>
+        <span className="difficulty-dots" role="img" aria-label={`${difficultyCount(a)} ${language==="es"?"de 3 niveles":"of 3 levels"}`}>
+         {[1,2,3].map(dot=><i key={dot} className={dot<=difficultyCount(a)?"active":""}/>)}
+        </span>
+        <span className="difficulty-text">{levelLabel(a)}</span>
+       </span>
+       <span className="activity-type">{labels[a.kind]}</span>
+      </div>
+      <button onClick={()=>{toggle(a.id);document.getElementById("consulta-aventuras")?.scrollIntoView({behavior:"smooth"});}}>{selected.includes(a.id)?(language==="es"?"✓ Añadida":"✓ Added"):(a.booking?t.reserve:t.ask)} ↗</button>
+     </div>
     </article>)}
    </div>
-   <div className="adventure-filter-block" id="encuentra-aventura"><div><span>02 / {t.explore}</span><h2>{t.explore}</h2></div><div className="adventure-filters">{filters.map(([id,label])=><button key={id} className={filter===id?"active":""} onClick={()=>setFilter(id)}>{label}</button>)}</div></div>
-   <div className="adventure-compare-heading" id="compara-vistazo" style={{ scrollMarginTop: "110px" }}><div><span>03 / {t.compare}</span><h2>{t.compare}</h2></div><p>{t.compareIntro}</p></div>
-   <div className="adventure-table-wrap"><table className="adventure-table"><thead><tr><th>{t.activities}</th><th>{t.level}</th><th>{t.type}</th><th>{t.duration}</th><th>{t.action}</th></tr></thead><tbody>{visible.map(a=><tr key={a.id}><td><strong>{text(a.name)}</strong><small>{text(a.intro)}</small></td><td>{levelLabel(a)}</td><td>{labels[a.kind]}</td><td>{text(a.duration)}</td><td><button onClick={()=>toggle(a.id)}>{selected.includes(a.id)?"✓": "+"} {language==="es"?"Elegir":"Select"}</button></td></tr>)}</tbody></table></div>
+   <div className="adventure-filter-block" id="encuentra-aventura">
+    <div className="adventure-filter-title">
+     <h2 aria-label={t.explore}>
+      {language === "es" ? <><span className="filter-title-solid">ENCUENTRA</span><span className="filter-title-outline">TU</span><span className="filter-title-outline">AVENTURA</span></> : <><span className="filter-title-solid">FIND</span><span className="filter-title-outline">YOUR</span><span className="filter-title-outline">ADVENTURE</span></>}
+     </h2>
+    </div>
+    <div className="adventure-filters">{filters.map(([id,label])=><button key={id} className={filter===id?"active":""} onClick={()=>setFilter(id)}>{label} <span aria-hidden="true">→</span></button>)}</div>
+   </div>
+   <section className="adventure-compare-section" aria-labelledby="compara-vistazo">
+    <div className="adventure-compare-content">
+     <div className="adventure-compare-heading" id="compara-vistazo" style={{ scrollMarginTop: "110px" }}>
+      <span className="compare-number">02 / {t.compare}</span>
+      <h2>{t.compare}</h2>
+      <p>{t.compareIntro}</p>
+     </div>
+     <div className="adventure-table-wrap">
+      <table className="adventure-table">
+       <thead><tr><th>{t.activities}</th><th>{t.level}</th><th>{t.type}</th><th>{t.duration}</th><th>{t.action}</th></tr></thead>
+       <tbody>{visible.map(a=><tr key={a.id}>
+        <td><strong>{text(a.name)}</strong><small>{text(a.intro)}</small></td>
+        <td><span className="compare-level-dots" role="img" aria-label={`${difficultyCount(a)} ${language==="es"?"de 3 niveles":"of 3 levels"}`}>{[1,2,3].map(dot=><i key={dot} className={dot<=difficultyCount(a)?"active":""}/>)}</span><span className="compare-level-label">{levelLabel(a)}</span></td>
+        <td>{labels[a.kind]}</td>
+        <td>{text(a.duration)}</td>
+        <td><button type="button" className="compare-reserve-link" onClick={()=>toggle(a.id)}>{selected.includes(a.id)?"✓":(language==="es"?"Elegir":"Select")}</button></td>
+       </tr>)}</tbody>
+      </table>
+     </div>
+    </div>
+   </section>
    <div className="adventure-heading self-heading" id="explora-cuenta" style={{ scrollMarginTop: "110px" }}><span>04 / {t.selfTitle}</span><h2>{t.selfTitle}</h2><p>{t.selfIntro}</p></div>
    <div className="destination-grid">{destinations.map((d,i)=><article className="destination-card" key={d.id}><img src={d.image} alt={text(d.name)} loading="lazy"/><div><small>{text(d.tag)}</small><h3>{text(d.name)}</h3><p>{text(d.desc)}</p><button onClick={()=>toggle(d.id)}>{selected.includes(d.id)?"✓": "+"} {t.self}</button></div></article>)}</div>
    <div className="adventure-steps" id="como-reservar" style={{ scrollMarginTop: "110px" }}><div className="adventure-heading"><span>05 / {t.stepsTitle}</span><h2>{t.stepsTitle}</h2></div><div className="steps-grid">{t.steps.map((s,i)=><article key={s[0]}><b>0{i+1}</b><h3>{s[0]}</h3><p>{s[1]}</p></article>)}</div></div>
